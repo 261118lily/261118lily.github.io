@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="description" content="一棵会发光的圣诞树，和你的回忆一起闪烁。" />
+    <title>璀璨圣诞树 · Merry Christmas</title>
+    <link rel="preload" href="/fonts/playfair-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/great-vibes.ttf" as="font" type="font/ttf" crossorigin />
+    <script type="module" crossorigin src="/assets/index-Dx6gYpR-.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BmFeWd5w.css">
+  </head>
+  <body class="pre">
+    <canvas id="stage"></canvas>
+
+    <div id="ui">
+      <div class="hud-actions">
+        <button class="icon-btn" id="albumBtn" title="回忆相册" aria-label="回忆相册"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M20.5 16l-4.8-4.8-4.2 4.2-2.2-2.2-5.8 5.8"/></svg></button>
+        <button class="icon-btn" id="musicBtn" title="播放 / 暂停音乐" aria-label="音乐">♪</button>
+        <button class="icon-btn" id="gestureBtn" title="手势控制" aria-label="手势控制"><svg viewBox="0 0 24 24"><path d="M18 11.5V6.5a1.5 1.5 0 0 0-3 0v4M15 10.5V5a1.5 1.5 0 0 0-3 0v5.5M12 10.5V6a1.5 1.5 0 0 0-3 0v6.5M9 12.5V9.5a1.5 1.5 0 0 0-3 0v5.2a6.3 6.3 0 0 0 6.3 6.3h.4a5.8 5.8 0 0 0 5.3-3.5l1.2-3a1.5 1.5 0 0 0-2.6-1.4L15.5 15"/></svg></button>
+        <button class="pill mode-btn" id="modeBtn">
+          <i class="dot" id="modeDot"></i><span id="modeLabel">圣诞树模式</span>
+        </button>
+      </div>
+
+      <section class="story" id="story">
+        <p class="eyebrow"><span class="spark">✦</span> CHRISTMAS EVE IS COMING</p>
+        <h1 class="title">Merry Christmas</h1>
+
+        <div class="letter" id="letter">
+          <p class="letter-to" id="letterTo">TO：小白球</p>
+          <p class="letter-body" id="letterBody"></p>
+          <button class="letter-more" id="letterMore">展开全文<span class="chev">⌄</span></button>
+          <p class="letter-sign" id="letterSign">—— 爱你的丽酱</p>
+        </div>
+      </section>
+
+      <div class="dock">
+        <button class="hint-btn" id="hintBtn" hidden>✦ 点我，装点这棵树</button>
+        <p class="tip">拖动旋转 · 滚轮缩放 · 按住让星光绽放</p>
+      </div>
+
+      <div class="countdown" id="countdown" aria-label="圣诞倒计时">
+        <span class="cd-label">距圣诞</span>
+        <div class="cd-chip"><b id="cd-d">--</b><i>天</i></div>
+        <div class="cd-chip"><b id="cd-h">--</b><i>时</i></div>
+        <div class="cd-chip"><b id="cd-m">--</b><i>分</i></div>
+        <div class="cd-chip"><b id="cd-s">--</b><i>秒</i></div>
+      </div>
+
+      <div id="gesturePanel" class="gesture-panel hidden">
+        <video id="cam" playsinline muted></video>
+        <div class="gesture-status" id="gestureStatus">手势引擎加载中…</div>
+        <button id="gestureClose" class="gesture-close" aria-label="关闭手势">×</button>
+      </div>
+    </div>
+
+    <div id="albumModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>回忆相册</h2>
+          <button id="albumClose" class="modal-close" aria-label="关闭">×</button>
+        </div>
+        <p class="modal-desc">照片只保存在本机浏览器，不会上传。</p>
+        <div class="album-grid" id="albumGrid"></div>
+        <label class="upload">
+          <input type="file" id="photoInput" accept="image/*" multiple hidden />
+          ＋ 添加照片
+        </label>
+      </div>
+    </div>
+
+    <div id="letterModal" class="modal hidden">
+      <div class="modal-card letter-card">
+        <div class="modal-head">
+          <h2 id="letterModalTo">TO：小白球</h2>
+          <button id="letterModalClose" class="modal-close" aria-label="关闭">×</button>
+        </div>
+        <div class="letter-full" id="letterFull"></div>
+        <p class="letter-sign" id="letterModalSign">—— 爱你的丽酱</p>
+      </div>
+    </div>
+
+    <div id="intro" class="intro">
+      <div class="intro-inner">
+        <p class="intro-eyebrow">A LITTLE UNIVERSE FOR YOU</p>
+        <h2>Merry Christmas</h2>
+        <p class="intro-sub">有一份礼物，在等你拆开。</p>
+        <button id="enterBtn" class="enter-btn">点击任意处 · 拆开礼物</button>
+        <p class="intro-tip">建议开启声音</p>
+      </div>
+    </div>
+
+    <div id="rotateHint" class="rotate-hint">
+      <span>⟳</span>
+      <p>把手机横过来看</p>
+    </div>
+
+  </body>
+</html>
